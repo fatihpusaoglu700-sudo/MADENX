@@ -86,7 +86,16 @@ border:1px solid #454c60;width:42%;margin:5px;
   document.getElementById("refCode").textContent = code;
 })();
 
-function shareMadenx(){
+function shareMadenx(){function copyMadenxCode(){
+  const code = document.getElementById("refCode").textContent;
+  const area = document.createElement("textarea");
+  area.value = code;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+  alert("Davet kodun kopyalandı: " + code);
+}
   const code = localStorage.getItem("madenx_ref_code");
   const link = "https://t.me/Madenxgamebot?start=ref_" + code;
   const text = encodeURIComponent("MADENX'e katıl! Davet kodum: " + code);
