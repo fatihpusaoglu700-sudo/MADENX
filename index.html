@@ -198,33 +198,85 @@ alert("CÜZDAN\nGerçek para transferi henüz aktif değil.");
   <!-- MADENX MAKINE MAGAZASI -->
 <div id="madenxStore" style="margin:20px 12px;padding:18px;background:#15121f;border:1px solid #7545a8;border-radius:16px;color:white;">
   <h2 style="text-align:center;color:#c58aff;">💎 MAKİNE MAĞAZASI</h2>
-  <p style="text-align:center;">Demo bakiye: <strong id="shopBalance">20.00 USDT</strong></p>
+  <p style="text-align:center;">Demo bakiye: <strong id="shopBalance">200.00 USDT</strong></p>
 
   <div style="background:#241b32;padding:14px;border-radius:12px;margin:12px 0;">
-    <h3>⚙️ Mini Madenci</h3>
-    <p>Güç: 10 MH/s</p>
-    <p>Fiyat: 5 USDT</p>
-    <button onclick="buyMadenxMachine('Mini Madenci',5,'10 MH/s')">SATIN AL</button>
+    <h3>⚙️ Mini Madenci</h3><p>Güç: 10 MH/s</p><p>Fiyat: 10 USDT</p>
+    <button onclick="buyMadenxMachine('Mini Madenci',10,'10 MH/s')">SATIN AL</button>
   </div>
-
   <div style="background:#241b32;padding:14px;border-radius:12px;margin:12px 0;">
-    <h3>💠 Pro Madenci</h3>
-    <p>Güç: 25 MH/s</p>
-    <p>Fiyat: 10 USDT</p>
-    <button onclick="buyMadenxMachine('Pro Madenci',10,'25 MH/s')">SATIN AL</button>
+    <h3>💠 Başlangıç Madencisi</h3><p>Güç: 25 MH/s</p><p>Fiyat: 25 USDT</p>
+    <button onclick="buyMadenxMachine('Başlangıç Madencisi',25,'25 MH/s')">SATIN AL</button>
   </div>
-
   <div style="background:#241b32;padding:14px;border-radius:12px;margin:12px 0;">
-    <h3>👑 Elmas Madenci</h3>
-    <p>Güç: 50 MH/s</p>
-    <p>Fiyat: 15 USDT</p>
-    <button onclick="buyMadenxMachine('Elmas Madenci',15,'50 MH/s')">SATIN AL</button>
+    <h3>💎 Orta Seviye Madenci</h3><p>Güç: 50 MH/s</p><p>Fiyat: 50 USDT</p>
+    <button onclick="buyMadenxMachine('Orta Seviye Madenci',50,'50 MH/s')">SATIN AL</button>
+  </div>
+  <div style="background:#241b32;padding:14px;border-radius:12px;margin:12px 0;">
+    <h3>🔥 Güçlü Madenci</h3><p>Güç: 100 MH/s</p><p>Fiyat: 75 USDT</p>
+    <button onclick="buyMadenxMachine('Güçlü Madenci',75,'100 MH/s')">SATIN AL</button>
+  </div>
+  <div style="background:#241b32;padding:14px;border-radius:12px;margin:12px 0;">
+    <h3>👑 Profesyonel Madenci</h3><p>Güç: 150 MH/s</p><p>Fiyat: 110 USDT</p>
+    <button onclick="buyMadenxMachine('Profesyonel Madenci',110,'150 MH/s')">SATIN AL</button>
+  </div>
+  <div style="background:#241b32;padding:14px;border-radius:12px;margin:12px 0;">
+    <h3>🏆 Elmas Madenci</h3><p>Güç: 250 MH/s</p><p>Fiyat: 150 USDT</p>
+    <button onclick="buyMadenxMachine('Elmas Madenci',150,'250 MH/s')">SATIN AL</button>
   </div>
 
   <p style="font-size:11px;color:#aaa;text-align:center;">Demo mağazasıdır. Gerçek ödeme veya kazanç sağlamaz.</p>
 </div>
 
 <script>
+let madenxDemoBalance = Number(localStorage.getItem("madenx_demo_balance"));
+if (!Number.isFinite(madenxDemoBalance)) {
+  madenxDemoBalance = 200;
+  localStorage.setItem("madenx_demo_balance", "200");
+}
+
+let madenxMachines = JSON.parse(localStorage.getItem("madenx_machines") || "[]");
+
+function renderMadenxStore() {
+  document.getElementById("shopBalance").textContent =
+    madenxDemoBalance.toFixed(2) + " USDT";
+
+  const area = document.getElementById("activeMachines");
+  if (!area) return;
+
+  area.innerHTML = `
+    <h2 style="color:#c58aff;text-align:center;">⚙️ AKTİF MAKİNELERİM</h2>
+    <p>Hediye Madenci — <span style="color:#75e6a0">AKTİF</span></p>
+    ${madenxMachines.map(m => `
+      <div style="background:#241b32;padding:14px;border-radius:12px;margin:10px 0;">
+        <strong>💎 ${m.name}</strong>
+        <p>Güç: ${m.power}</p>
+        <p style="color:#75e6a0;">● AKTİF</p>
+      </div>
+    `).join("")}
+    <p>Toplam makine: <strong>${madenxMachines.length + 1}</strong></p>
+    <p>Demo bakiye: ${madenxDemoBalance.toFixed(2)} USDT</p>
+  `;
+}
+
+function buyMadenxMachine(name, price, power) {
+  if (madenxDemoBalance < price) {
+    alert("Demo bakiyen yetersiz!");
+    return;
+  }
+
+  madenxDemoBalance -= price;
+  madenxMachines.push({name:name, power:power});
+
+  localStorage.setItem("madenx_demo_balance", madenxDemoBalance);
+  localStorage.setItem("madenx_machines", JSON.stringify(madenxMachines));
+
+  renderMadenxStore();
+  alert(name + " demo olarak satın alındı!");
+}
+
+renderMadenxStore();
+</script>
 let madenxDemoBalance = Number(localStorage.getItem("madenx_demo_balance"));
 if (!Number.isFinite(madenxDemoBalance)) {
   madenxDemoBalance = 20;
