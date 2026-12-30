@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MADENX</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#080a10;color:white;
+font-family:Arial,sans-serif;text-align:center;
+}
+header{
+padding:22px;background:#10131d;
+border-bottom:1px solid #282d3c;
+}
+.logo{
+font-size:30px;font-weight:900;letter-spacing:4px;
+color:#d6b4ff;text-shadow:0 0 15px #914bff;
+}
+.subtitle{color:#85899b;font-size:11px;letter-spacing:3px}
+.balance{
+margin:22px 18px;padding:20px;
+background:linear-gradient(135deg,#171c2a,#10121b);
+border:1px solid #34394c;border-radius:16px;
+}
+.balance small{color:#9da3b5}
+.amount{font-size:32px;font-weight:bold;margin:10px;color:#65e6bd}
+.machine{
+margin:20px auto;width:260px;height:250px;
+border-radius:22px;
+background:radial-gradient(circle,#292044,#10121e 65%);
+border:1px solid #7652a9;
+display:flex;flex-direction:column;
+justify-content:center;align-items:center;
+box-shadow:0 0 30px #602db044;
+}
+.gem{font-size:75px;filter:drop-shadow(0 0 15px #a75cff)}
+.machine h2{font-size:19px;letter-spacing:2px}
+.status{color:#65e6bd;font-size:12px}
+button{
+border:0;border-radius:12px;padding:15px;
+font-size:15px;font-weight:bold;cursor:pointer;
+}
+.primary{
+background:linear-gradient(90deg,#7c3aed,#bd55e9);
+color:white;width:85%;margin:8px;
+}
+.secondary{
+background:#1a2030;color:white;
+border:1px solid #454c60;width:42%;margin:5px;
+}
+.info{color:#85899b;font-size:12px;margin:20px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MADENX</div>
+<div class="subtitle">DIGITAL MINING WORLD</div>
+</header>
+
+<div class="balance">
+<small>TOPLAM DEMO BAKİYESİ</small>
+<div class="amount" id="balance">0.00 USDT</div>
+<small>Simülasyon bakiyesi · Gerçek para değildir</small>
+</div>
+
+<div class="machine">
+<div class="gem">💎</div>
+<h2>MINING MACHINE</h2>
+<div class="status">● MAKİNE HAZIR</div>
+</div>
+
+<button class="primary" onclick="mine()">
+MADENCİLİĞİ BAŞLAT
+</button>
+
+<div>
+<button class="secondary" onclick="shop()">🏪 MAĞAZA</button>
+<button class="secondary" onclick="wallet()">👛 CÜZDAN</button>
+</div>
+
+<div class="info">
+MADENX · Dijital Madencilik Oyunu<br>
+Demo sürümüdür. Gerçek kripto kazancı veya ödeme yapmaz.
+</div>
+
+<script>
+let balance=0;
+function mine(){
+balance+=0.01;
+document.getElementById("balance").innerText=
+balance.toFixed(2)+" USDT";
+}
+function shop(){
+alert("MADENX MAKİNE MAĞAZASI\nYakında açılacak!");
+}
+function wallet(){
+alert("CÜZDAN\nGerçek para transferi henüz aktif değil.");
+}
+</script>
+</body>
+</html>
