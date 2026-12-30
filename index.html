@@ -231,6 +231,7 @@ alert("CÜZDAN\nGerçek para transferi henüz aktif değil.");
 <script>
 let madenxDemoBalance = Number(localStorage.getItem("madenx_demo_balance"));
 if (!Number.isFinite(madenxDemoBalance)) {
+  localStorage.removeItem("madenx_demo_balance");
   madenxDemoBalance = 200;
   localStorage.setItem("madenx_demo_balance", "200");
 }
