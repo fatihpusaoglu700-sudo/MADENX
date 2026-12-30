@@ -54,7 +54,47 @@ border:1px solid #454c60;width:42%;margin:5px;
 .info{color:#85899b;font-size:12px;margin:20px}
 </style>
 </head>
-<body>
+<body><!-- MADENX REFERANS SISTEMI -->
+<div id="referral" style="margin:20px 12px;padding:20px;background:#15121f;border:1px solid #7545a8;border-radius:16px;color:white;text-align:center;">
+  <h2 style="color:#c58aff;">👥 ARKADAŞINI DAVET ET</h2>
+  <p>Arkadaşlarını MADENX'e davet et!</p>
+
+  <div style="background:#241b32;padding:14px;border-radius:10px;margin:15px 0;">
+    <p style="margin:0 0 8px;">SENİN DAVET KODUN</p>
+    <strong id="refCode" style="font-size:22px;color:#e5b5ff;">Yükleniyor...</strong>
+  </div>
+
+  <button onclick="shareMadenx()" style="width:100%;padding:14px;background:#873bd1;color:white;border:0;border-radius:10px;font-weight:bold;font-size:16px;">
+    📤 DAVET ET
+  </button>
+
+  <p style="font-size:12px;color:#aaa;margin-top:12px;">
+    Davet bağlantını arkadaşlarınla paylaş.
+  </p>
+  <p style="font-size:11px;color:#aaa;">
+    Davet sayısı ve ödüller henüz aktif değildir.
+  </p>
+</div>
+
+<script>
+(function(){
+  let code = localStorage.getItem("madenx_ref_code");
+  if (!code) {
+    code = "MX" + Math.random().toString(36).substring(2,8).toUpperCase();
+    localStorage.setItem("madenx_ref_code", code);
+  }
+  document.getElementById("refCode").textContent = code;
+})();
+
+function shareMadenx(){
+  const code = localStorage.getItem("madenx_ref_code");
+  const link = "https://t.me/Madenxgamebot?start=ref_" + code;
+  const text = encodeURIComponent("MADENX'e katıl! Davet kodum: " + code);
+  const url = "https://t.me/share/url?url=" +
+    encodeURIComponent(link) + "&text=" + text;
+  window.open(url, "_blank");
+}
+</script>
 <header>
 <div class="logo">MADENX</div>
 <div class="subtitle">DIGITAL MINING WORLD</div>
