@@ -229,16 +229,19 @@ alert("CÜZDAN\nGerçek para transferi henüz aktif değil.");
 </div>
 
 <script>
-let madenxDemoBalance = Number(localStorage.getItem("madenx_demo_balance"));
-if (!Number.isFinite(madenxDemoBalance)) {
-  madenxDemoBalance = 200
-  if (localStorage.getItem("madenx_reset_v1") !== "done") {
+", "200");
+}
+if (localStorage.getItem("madenx_reset_v2") !== "done") {
   localStorage.setItem("madenx_demo_balance", "200");
-  localStorage.setItem("madenx_reset_v1", "done");
-  }
-  localStorage.setItem("madenx_demo_balance", "200");
+  localStorage.setItem("madenx_reset_v2", "done");
 }
 
+let madenxDemoBalance = Number(localStorage.getItem("madenx_demo_balance"));
+
+if (!Number.isFinite(madenxDemoBalance)) {
+  madenxDemoBalance = 200;
+  localStorage.setItem("madenx_demo_balance", "200");
+}
 let madenxMachines = JSON.parse(localStorage.getItem("madenx_machines") || "[]");
 
 function renderMadenxStore() {
