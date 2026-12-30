@@ -236,6 +236,11 @@ if (localStorage.getItem("madenx_reset_v2") !== "done") {
   localStorage.setItem("madenx_reset_v2", "done");
 }
 
+if (localStorage.getItem("madenx_reset_v3") !== "done") {
+  localStorage.setItem("madenx_demo_balance", "200");
+  localStorage.setItem("madenx_reset_v3", "done");
+}
+
 let madenxDemoBalance = Number(localStorage.getItem("madenx_demo_balance"));
 
 if (!Number.isFinite(madenxDemoBalance)) {
